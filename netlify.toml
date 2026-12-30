@@ -1,0 +1,31 @@
+# =========================================================================
+# NEXUS CORE ENGINE (ZERO-TRUST) - FORTRESS EDITION
+# FILE: netlify.toml
+# MASTER BLUEPRINT TEMPLATE: OMNI-INFRASTRUCTURE GENERATOR
+# TARGET REPO: PLANETCAN-chieftainess-lesa
+# SYSTEM CATEGORY: AUTH-FORTRESS
+# VERSION: GEN 11.3 V01.021.021
+# =========================================================================
+
+[build]
+  # Initialises dependencies and forges the Cloud Truth manifest during deployment
+  command = "npm install && node forge-manifest.js"
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  # High-performance bundling for sovereign serverless functions
+  node_bundler = "esbuild"
+
+[[headers]]
+  # Global security perimeter for all assets within the node
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    
+    # [V01.021.021] SOVEREIGN SYNC ENABLED
+    # Grants the Dashboard permission to inhale node data across the jurisdiction
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"
