@@ -1,0 +1,13 @@
+{
+  "_SOVEREIGN_FINGERPRINT": "NEXUS CORE ENGINE (ZERO-TRUST) - FORTRESS EDITION",
+  "_FILE": "package.json",
+  "_TARGET_REPO": "PLANETCAN-chieftainess-lesa-GEN11.V6",
+  "_SYSTEM_CATEGORY": "AUTH-FORTRESS",
+  "_VERSION": "GEN 11.3 V01.021.021",
+  "name": "titan-chieftainess-lesa",
+  "version": "50.012.011",
+  "dependencies": {
+    "firebase-admin": "^11.11.0",
+    "node-fetch": "^2.7.0"
+  }
+}
