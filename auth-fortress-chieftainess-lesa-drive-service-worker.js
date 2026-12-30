@@ -1,0 +1,222 @@
+/**
+ * =========================================================================
+ * NEXUS CORE ENGINE (ZERO-TRUST) - FORTRESS EDITION
+ * FILE: auth-fortress-chieftainess-lesa-drive-service-worker.js
+ * MASTER BLUEPRINT TEMPLATE: OMNI-INFRASTRUCTURE GENERATOR
+ * TARGET REPO: PLANETCAN-chieftainess-lesa-GEN11.V6
+ * SYSTEM CATEGORY: AUTH-FORTRESS
+ * VERSION: GEN 11.3 V01.021.021
+ * =========================================================================
+ */
+
+// ========================================================================= //
+// 01. CACHE VAULT IDENTIFIERS & ZERO-TRUST INFRASTRUCTURE MANIFEST          //
+// ========================================================================= //
+const CACHE_NAME = 'TITAN-chieftainess-lesa-DRIVE-V01021021';
+const DYNAMIC_ASSET_VAULT = 'TITAN-DYNAMIC-chieftainess-lesa-ASSETS-V52';
+let activeClearanceStage = 3;
+
+const ZERO_TRUST_INFRASTRUCTURE = [
+    '/',
+    '/index.html',
+    'https://auth.planetcan.international/auth-fortress-global-traffic-routing.js?v=V01.021.021',
+    'https://auth.planetcan.international/firebase-cipher-pyro-sync.js?v=V01.021.021',
+    'https://auth.planetcan.international/aes256-classified-crucible-forge-cipher-pyro.js?v=V01.021.021',
+    'https://auth.planetcan.international/vault-storage.js?v=V01.021.021',
+    'https://auth.planetcan.international/haloaura-titanblackbox-autosync-wi-fi-living-badge.js?v=V01.021.021',
+    'https://auth.planetcan.international/auth-fortress-global-traffic-myvault-titan-doors.js?v=V01.021.021',
+    'https://auth.planetcan.international/vapourise.universal.switchboard.js?v=V01.021.021',
+    'https://auth.planetcan.international/vapourise.sos.auth.js?v=V01.021.021',
+    'https://auth.planetcan.international/auth-fortress-omni-data-sync.js?v=V01.021.021',
+    'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js',
+    'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js',
+    'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js'
+];
+
+// ========================================================================= //
+// 02. INSTALLATION & MASTER LEDGER FOUNDATION HYDRATION                     //
+// ========================================================================= //
+self.addEventListener('install', (event) => {
+    console.log(`[chieftainess-lesa SW] Installing Titan Cache: ${CACHE_NAME}`);
+    self.skipWaiting();
+
+    event.waitUntil(
+        caches.open(CACHE_NAME).then(async (cache) => {
+            console.log('[chieftainess-lesa SW] Securing Zero-Trust Infrastructure...');
+            await cache.addAll(ZERO_TRUST_INFRASTRUCTURE);
+            console.log('[chieftainess-lesa SW] Connecting to Master Ledger for FOUNDATION alignment...');
+
+            try {
+                const response = await fetch('/fleet-manifest.json?_cb=' + Date.now());
+                const contentType = response.headers.get('content-type');
+
+                if (response.ok && contentType && contentType.includes('application/json')) {
+                    const manifest = await response.json();
+                    const foundationAssets = manifest
+                        .filter(node => node.survivalWeight === "FOUNDATION")
+                        .map(node => node.fileNode);
+                    console.log(`[chieftainess-lesa SW] Blueprint acquired. Caching ${foundationAssets.length} FOUNDATION nodes.`);
+                    return Promise.allSettled(
+                        foundationAssets.map(url => cache.add(url).catch(err => console.warn(`[chieftainess-lesa SW] Missing Foundation Node: ${url}`)))
+                    );
+                } else {
+                    console.warn('[chieftainess-lesa SW] Master Ledger unavailable or returned HTML redirect. Bypassing Foundation hydration safely.');
+                }
+            } catch (err) {
+                console.error('[chieftainess-lesa SW] Master Ledger connection severed during installation.', err);
+            }
+        })
+    );
+});
+
+// ========================================================================= //
+// 03. PERIMETER ACTIVATION & LEGACY GHOST CACHE VAPOURISATION               //
+// ========================================================================= //
+self.addEventListener('activate', (event) => {
+    console.log('[chieftainess-lesa SW] Activated and securing perimeter.');
+    event.waitUntil(
+        Promise.all([
+            self.clients.claim(),
+            caches.keys().then((cacheNames) => {
+                return Promise.all(
+                    cacheNames.map((cacheName) => {
+                        if (cacheName !== CACHE_NAME && cacheName !== DYNAMIC_ASSET_VAULT && cacheName.includes('TITAN')) {
+                            console.log(`[chieftainess-lesa SW] Vapourising legacy ghost cache: ${cacheName}`);
+                            return caches.delete(cacheName);
+                        }
+                    })
+                );
+            })
+        ])
+    );
+});
+
+// ========================================================================= //
+// 04. SOVEREIGN CLEARANCE & WASHING MACHINE COMMAND LISTENERS               //
+// ========================================================================= //
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SET_CLEARANCE_STAGE') {
+        activeClearanceStage = event.data.stage;
+        console.log(`[chieftainess-lesa SW] Intel Received: Sovereign Clearance Updated to STAGE ${activeClearanceStage}.`);
+    }
+
+    if (event.data && event.data.type === 'PURGE_CACHE') {
+        console.log('[chieftainess-lesa SW] WASHING MACHINE COMMAND RECEIVED. Vapourising Caches...');
+        event.waitUntil(
+            caches.keys().then((cacheNames) => {
+                return Promise.all(
+                    cacheNames.map((cacheName) => {
+                        if (cacheName.includes('TITAN-chieftainess-lesa-DRIVE') || cacheName.includes('TITAN-DYNAMIC-chieftainess-lesa-ASSETS')) {
+                            return caches.delete(cacheName);
+                        }
+                    })
+                );
+            }).then(() => {
+                console.log('[chieftainess-lesa SW] Local Drive purged. Unifying fleet to Cloud Truth.');
+                return self.clients.matchAll().then(clients => {
+                    clients.forEach(client => client.postMessage({ type: 'RELOAD_PAGE' }));
+                });
+            })
+        );
+    }
+});
+
+// ========================================================================= //
+// 05. ZERO-TRUST FETCH INTERCEPTOR & CORS-UPGRADED ASSET MIRRORING          //
+// ========================================================================= //
+self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') return;
+    const url = new URL(event.request.url);
+
+    if (
+        url.pathname.includes('halo-comms.json') ||
+        url.pathname.includes('fleet-manifest.json') ||
+        url.pathname.includes('/.netlify/functions/')
+    ) {
+        event.respondWith(fetch(event.request));
+        return;
+    }
+
+    const isFirebaseStorage = url.hostname.includes('firebasestorage.googleapis.com');
+
+    if (!url.protocol.startsWith('http') ||
+        (url.hostname.includes('googleapis.com') && !isFirebaseStorage) ||
+        url.hostname.includes('google.com') ||
+        url.hostname.includes('run.app') ||
+        url.search.includes('_cb=')) {
+        return;
+    }
+
+    const fetchRequest = event.request;
+    const isCoreAsset = url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname === '/';
+    const isArchitect = (activeClearanceStage === 1);
+
+    const performNetworkFetch = () => {
+        if (isFirebaseStorage && fetchRequest.mode === 'no-cors') {
+            const corsUpgradeRequest = new Request(fetchRequest.url, {
+                method: 'GET',
+                mode: 'cors',
+                credentials: 'omit'
+            });
+            return fetch(corsUpgradeRequest).catch(() => fetch(fetchRequest));
+        }
+        return fetch(fetchRequest);
+    };
+
+    if (isArchitect && isCoreAsset) {
+        event.respondWith(
+            fetch(fetchRequest).then((networkResponse) => {
+                if (!networkResponse || networkResponse.status !== 200 || (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')) {
+                    return networkResponse;
+                }
+                const responseToCache = networkResponse.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(fetchRequest, responseToCache));
+                return networkResponse;
+            }).catch(() => {
+                console.warn("[chieftainess-lesa SW] Architect Offline. Falling back to shielded Local Drive.");
+                return caches.match(fetchRequest, { ignoreSearch: true }).then((cachedResponse) => {
+                    if (cachedResponse) return cachedResponse;
+                    if (event.request.destination === 'document') return caches.match('/index.html', { ignoreSearch: true });
+                    return new Response('', { status: 503, statusText: 'Offline Asset Missing' });
+                });
+            })
+        );
+    } else {
+        event.respondWith(
+            caches.match(fetchRequest, { ignoreSearch: true }).then((cachedResponse) => {
+                const isIncompatibleOpaque = cachedResponse && cachedResponse.type === 'opaque' && fetchRequest.mode !== 'no-cors';
+                if (cachedResponse && !isIncompatibleOpaque) {
+                    return cachedResponse;
+                }
+
+                return performNetworkFetch().then((networkResponse) => {
+                    if (!networkResponse) return networkResponse;
+
+                    const isStandardValid = networkResponse.status === 200 && (networkResponse.type === 'basic' || networkResponse.type === 'cors');
+                    const isOpaqueFirebase = isFirebaseStorage && networkResponse.type === 'opaque' && fetchRequest.mode === 'no-cors';
+
+                    if (!isStandardValid && !isOpaqueFirebase) {
+                        return networkResponse;
+                    }
+
+                    const responseToCache = networkResponse.clone();
+                    if (isFirebaseStorage) {
+                        caches.open(DYNAMIC_ASSET_VAULT).then((cache) => {
+                            console.log(`[chieftainess-lesa SW] Visa Asset Mirrored to Local Drive: ${url.pathname}`);
+                            cache.put(fetchRequest.url, responseToCache);
+                        });
+                    } else {
+                        caches.open(CACHE_NAME).then((cache) => cache.put(fetchRequest, responseToCache));
+                    }
+                    return networkResponse;
+                }).catch(() => {
+                    if (event.request.destination === 'document') {
+                        console.warn("[chieftainess-lesa SW] Network severed. Routing to offline Walled Garden Shield.");
+                        return caches.match('/index.html', { ignoreSearch: true });
+                    }
+                    return new Response('', { status: 503, statusText: 'Offline Asset Missing' });
+                });
+            })
+        );
+    }
+});
